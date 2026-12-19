@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Cover maker</title>
+<title>The Kitchen</title>
 <meta name="claude:search" content="A phone-friendly cover maker for Instagram Reels. Pick a photo or video frame, type the restaurant name and an optional second line, and it lays out bold condensed white capitals in the lower third, sized to stay inside the profile grid crop. Save the finished 1080x1920 cover to the camera roll.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Covers">
+<meta name="apple-mobile-web-app-title" content="The Kitchen">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#111111">
 <style>
@@ -17,7 +17,7 @@
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
 body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);overflow-x:clip}
 main{max-width:520px;margin:0 auto;padding:12px 16px 28px;display:grid;gap:14px}
-h1{font:400 34px/1 Cover,Impact,sans-serif;letter-spacing:.5px;margin:6px 0 0}
+h1{font:400 34px/1 Cover,Impact,sans-serif;letter-spacing:.5px;margin:6px 0 0;text-align:center}
 #stage{position:relative;width:min(100%,calc(68vh*9/16));aspect-ratio:9/16;margin:0 auto;border-radius:14px;overflow:hidden;background:#000;touch-action:none}
 #stage canvas{width:100%;height:100%;display:block}
 #guides{position:absolute;inset:0;pointer-events:none}
@@ -43,7 +43,7 @@ input[type=file]{display:none}
 </head>
 <body>
 <main>
-  <h1>COVER MAKER</h1>
+  <h1>THE KITCHEN</h1>
   <div id="stage">
     <canvas id="cv" width="1080" height="1920"></canvas>
     <div id="guides"><i></i><i></i></div>
@@ -55,12 +55,11 @@ input[type=file]{display:none}
     <input id="file" type="file" accept="image/*,video/*">
   </div>
   <label id="vidrow" hidden>Pick the frame<input id="frame" type="range" min="0" max="1000" value="0"></label>
-  <label>Zoom<input id="zoom" type="range" min="100" max="300" value="100"></label>
   <label>Restaurant name<input id="title" type="text" placeholder="ANGELO'S" autocomplete="off" autocapitalize="characters"></label>
   <label>Second line (optional)<input id="sub" type="text" placeholder="BURRITO + BURGER" autocomplete="off" autocapitalize="characters"></label>
   <div class="row">
     <button id="guideBtn" type="button">Hide grid lines</button>
-    <button id="save" class="primary" type="button" disabled>Save cover</button>
+    <button id="save" class="primary" type="button" disabled>Order Up</button>
   </div>
 </main>
 <div id="out" hidden><div><img id="outImg" alt="Finished cover"><p>Press and hold the cover, then tap <b>Save to Photos</b>.</p><button id="close" type="button">Done</button></div></div>
@@ -107,7 +106,7 @@ function render(){
   if(sub){ctx.font=fnt(Math.round(ss));ctx.fillText(`(${sub})`,W/2,y+8)}
   ctx.shadowBlur=0;
 }
-function setSource(el,w,h){src=el;sw=w;sh=h;zoom=1;ox=.5;oy=.4;$("zoom").value=100;$("empty").hidden=true;$("change").hidden=false;render()}
+function setSource(el,w,h){src=el;sw=w;sh=h;zoom=1;ox=.5;oy=.4;$("empty").hidden=true;$("change").hidden=false;render()}
 
 $("file").addEventListener("change",e=>{
   const f=e.target.files[0];if(!f) return;
@@ -124,7 +123,6 @@ $("file").addEventListener("change",e=>{
   e.target.value="";
 });
 $("frame").addEventListener("input",e=>{if(video&&video.duration)video.currentTime=video.duration*e.target.value/1000});
-$("zoom").addEventListener("input",e=>{zoom=e.target.value/100;render()});
 ["title","sub"].forEach(i=>$(i).addEventListener("input",render));
 $("guideBtn").addEventListener("click",()=>{guides=!guides;$("guides").hidden=!guides;$("guideBtn").textContent=guides?"Hide grid lines":"Show grid lines"});
 
@@ -144,7 +142,7 @@ st.addEventListener("pointermove",e=>{
   if(!pts.has(e.pointerId)) return;
   const p=pts.get(e.pointerId),dx=e.clientX-p.x,dy=e.clientY-p.y;
   pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
-  if(pts.size===2&&last){zoom=Math.min(3,Math.max(1,last.z*dist()/last.d));$("zoom").value=Math.round(zoom*100)}
+  if(pts.size===2&&last){zoom=Math.min(3,Math.max(1,last.z*dist()/last.d))}
   else if(pts.size===1) pan(dx,dy);
   render();
 });
