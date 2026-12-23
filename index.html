@@ -1,5 +1,72 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cover Photo Kitchen</title><meta http-equiv="refresh" content="0; url=kitchen/"><link rel="canonical" href="kitchen/">
-<style>body{background:#111;color:#f4f1ea;font:16px system-ui;display:grid;place-items:center;min-height:100vh;margin:0}a{color:#ff5a1f}</style>
-</head><body><a href="kitchen/">Open Cover Photo Kitchen</a></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mark Bangg</title>
+<meta name="description" content="Mark Bangg. Food, from PA to CA. Est 2026.">
+<meta name="theme-color" content="#1F561C">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:title" content="Mark Bangg">
+<meta property="og:description" content="From PA to CA. Est 2026.">
+<meta property="og:image" content="https://markbangg.com/assets/icon-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,900&family=Space+Mono:wght@700&family=Yellowtail&display=swap" rel="stylesheet">
+<style>
+:root{--green:#1F561C;--sage:#779775;--mint:#CAD5C9;--paper:#EBEBEB;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--green);color:var(--paper);font:16px/1.5 Helvetica,Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+.mono{font:700 13px/1 "Space Mono",ui-monospace,monospace;letter-spacing:.35em;text-transform:uppercase}
+.hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding:calc(env(safe-area-inset-top) + 40px) 24px 48px;position:relative;
+  background:var(--green) radial-gradient(rgba(255,255,255,.04) 1px,transparent 1px) 0 0/4px 4px}
+.hero img{width:min(78vw,380px);height:auto;display:block;margin:0 auto}
+.hero .mono{margin-top:34px;opacity:.85}
+.cta{display:inline-flex;align-items:center;gap:10px;margin-top:28px;padding:16px 26px;min-height:52px;border-radius:999px;background:var(--paper);color:var(--green);text-decoration:none;font:900 15px/1 Archivo,sans-serif;font-stretch:125%;letter-spacing:.02em;text-transform:uppercase;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.cta:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.cta:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.checker{height:36px;background:repeating-conic-gradient(var(--green) 0 25%,var(--paper) 0 50%) 0 0/36px 36px}
+.bang{background:var(--sage);overflow:hidden;padding:6px 0}
+.bang div{font:900 clamp(64px,22vw,180px)/.86 Archivo,sans-serif;font-stretch:125%;color:var(--mint);white-space:nowrap;letter-spacing:-.01em}
+.bang div:nth-child(2){color:var(--paper);transform:translateX(-18%)}
+.bang div:nth-child(3){transform:translateX(-36%)}
+.badges{background:var(--paper);color:var(--green);padding:48px 20px 56px;display:flex;flex-wrap:wrap;gap:16px 14px;justify-content:center;align-items:center}
+.b{font:400 clamp(24px,7vw,34px)/1 Yellowtail,"Brush Script MT",cursive;padding:14px 26px;border-radius:50%;white-space:nowrap}
+.b{transform:rotate(-4deg)}.b:nth-child(4){transform:rotate(3deg)}.b:nth-child(6){transform:rotate(-2deg)}.star{transform:rotate(6deg)}
+.b.solid{background:var(--green);color:var(--paper)}
+.b.soft{background:var(--mint);border:2px dashed var(--sage)}
+.b.ring{border:3px solid var(--green)}
+.star{width:150px;height:150px;display:grid;place-items:center;text-align:center;color:var(--paper);font:400 30px/.95 Yellowtail,cursive;
+  background:var(--green);clip-path:polygon(50% 0,57% 12%,69% 4%,72% 18%,85% 15%,83% 28%,96% 31%,88% 42%,100% 50%,88% 58%,96% 69%,83% 72%,85% 85%,72% 82%,69% 96%,57% 88%,50% 100%,43% 88%,31% 96%,28% 82%,15% 85%,17% 72%,4% 69%,12% 58%,0 50%,12% 42%,4% 31%,17% 28%,15% 15%,28% 18%,31% 4%,43% 12%)}
+footer{background:var(--green);text-align:center;padding:36px 20px calc(36px + env(safe-area-inset-bottom))}
+footer .mono{opacity:.8}
+footer a{display:inline-block;margin-top:14px;font:700 13px "Space Mono",monospace;letter-spacing:.2em;text-transform:uppercase;padding:12px}
+@media(prefers-reduced-motion:reduce){.cta:active{transform:none}}
+</style>
+</head>
+<body>
+<section class="hero">
+  <div>
+    <img src="assets/lockup.png" width="659" height="669" alt="Mark Bangg logo: a claw grabbing a hoagie, with the words From PA to CA, est 2026">
+    <a class="cta" href="kitchen/">Cover Photo Kitchen <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+<div class="checker" role="presentation"></div>
+<section class="bang" aria-hidden="true"><div>BANG BANG BANG</div><div>BANG BANG BANG</div><div>BANG BANG BANG</div></section>
+<section class="badges" aria-label="Mark Bangg">
+  <span class="b solid">PA to CA</span>
+  <span class="star">Broad to<br>Beach</span>
+  <span class="b soft">Go Birds</span>
+  <span class="b ring">Philly Made</span>
+  <span class="star">Hungry<br>Dogs</span>
+  <span class="b soft">Hoagies &amp; Palm Trees</span>
+</section>
+<div class="checker" role="presentation"></div>
+<footer>
+  <div class="mono">Mark Bangg · Est 2026</div>
+  <a href="kitchen/">Make a cover →</a>
+</footer>
+</body>
+</html>
