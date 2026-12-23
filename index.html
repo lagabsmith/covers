@@ -38,11 +38,12 @@ a{color:inherit}
 .bangers{background:var(--paper);color:var(--green);padding:44px 16px 8px;text-align:center}
 .bangers h2{font:900 clamp(26px,8vw,44px)/1 Archivo,sans-serif;font-stretch:125%;margin:0 0 6px}
 .bangers p{margin:0 0 22px}
-.reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:760px;margin:0 auto}
-.reels a{position:relative;display:block;aspect-ratio:3/4;border-radius:14px;overflow:hidden;border:3px solid var(--green);background:var(--green)}
-.reels img{width:100%;height:100%;object-fit:cover;display:block}
-.reels a::after{content:"";position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:50%;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l9 5-9 5z' fill='%231F561C'/%3E%3C/svg%3E") center/16px no-repeat}
-.reels a:focus-visible{outline:3px solid var(--sage);outline-offset:3px}
+.reels{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 18px;max-width:1080px;margin:0 auto;-webkit-overflow-scrolling:touch}
+.reel{flex:0 0 min(82vw,330px);scroll-snap-align:center;display:grid;gap:10px}
+.reel iframe{width:100%;height:560px;border:3px solid var(--green);border-radius:14px;background:#fff;display:block}
+.reel a{font:700 12px/1 "Space Mono",monospace;letter-spacing:.15em;text-transform:uppercase;color:var(--green);padding:10px}
+.reel a:focus-visible{outline:3px solid var(--sage)}
+@media(min-width:1060px){.reels{justify-content:center}.bangers p{display:none}}
 .badges{background:var(--paper);color:var(--green);padding:40px 20px 56px;display:flex;flex-wrap:wrap;gap:16px 14px;justify-content:center;align-items:center}
 .b{font:400 clamp(24px,7vw,34px)/1 Yellowtail,"Brush Script MT",cursive;padding:14px 26px;border-radius:50%;white-space:nowrap}
 .b{transform:rotate(-4deg)}.b:nth-child(4){transform:rotate(3deg)}.b:nth-child(6){transform:rotate(-2deg)}.star{transform:rotate(6deg)}
@@ -67,11 +68,11 @@ footer a:not(.cta){display:inline-block;margin-top:14px;font:700 13px "Space Mon
 <section class="bang" aria-hidden="true"><div>BANG BANG BANG</div><div>BANG BANG BANG</div><div>BANG BANG BANG</div></section>
 <section class="bangers">
   <h2>LATEST BANGERS</h2>
-  <p class="mono">Watch on Instagram</p>
-  <div class="reels">
-    <a href="https://instagram.com/markbangg" aria-label="Baran's 2239 on Instagram"><img src="assets/banger-barans.jpg" alt="Baran's 2239 Reel cover" loading="lazy"></a>
-    <a href="https://instagram.com/markbangg" aria-label="LaSorted's on Instagram"><img src="assets/banger-lasorteds.jpg" alt="LaSorted's Reel cover" loading="lazy"></a>
-    <a href="https://instagram.com/markbangg" aria-label="Gymkhana on Instagram"><img src="assets/banger-gymkhana.jpg" alt="Gymkhana Reel cover" loading="lazy"></a>
+  <p class="mono">Swipe for more</p>
+  <div class="reels" id="reels">
+    <div class="reel"><iframe src="https://www.instagram.com/reel/DgVjL4LuUz5/embed/" title="Mark Bangg Reel 1" loading="lazy" scrolling="no" allowtransparency="true"></iframe><a href="https://www.instagram.com/reel/DgVjL4LuUz5/">Watch on Instagram →</a></div>
+    <div class="reel"><iframe src="https://www.instagram.com/reel/DgJW0AKR7d2/embed/" title="Mark Bangg Reel 2" loading="lazy" scrolling="no" allowtransparency="true"></iframe><a href="https://www.instagram.com/reel/DgJW0AKR7d2/">Watch on Instagram →</a></div>
+    <div class="reel"><iframe src="https://www.instagram.com/reel/Dg8Cm60xbza/embed/" title="Mark Bangg Reel 3" loading="lazy" scrolling="no" allowtransparency="true"></iframe><a href="https://www.instagram.com/reel/Dg8Cm60xbza/">Watch on Instagram →</a></div>
   </div>
 </section>
 <section class="badges" aria-label="Mark Bangg">
