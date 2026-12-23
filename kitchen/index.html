@@ -22,7 +22,8 @@
 html,body{margin:0;background:var(--paper);color:var(--green);font:16px/1.45 Helvetica,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
 body{padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);overflow-x:clip}
 header{background:var(--green);color:var(--paper);padding:calc(env(safe-area-inset-top) + 14px) 16px 14px;display:flex;align-items:center;justify-content:center;gap:12px;position:relative}
-header img{width:40px;height:auto}
+header img{width:38px;height:auto;position:absolute;left:16px;top:calc(50% + env(safe-area-inset-top) / 2);transform:translateY(-50%)}
+header{padding-left:64px;padding-right:64px}
 header a.home{position:absolute;left:12px;top:calc(env(safe-area-inset-top) + 10px);bottom:10px;display:flex;align-items:center;padding:0 6px;color:var(--mint);text-decoration:none;font:700 22px/1 sans-serif}
 h1{font:900 clamp(17px,5vw,24px)/1 Archivo,Helvetica,sans-serif;font-stretch:125%;letter-spacing:.01em;margin:0;text-align:center}
 .checker{height:18px;background:repeating-conic-gradient(var(--green) 0 25%,var(--paper) 0 50%) 0 0/18px 18px}
