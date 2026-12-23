@@ -24,7 +24,11 @@ a{color:inherit}
   background:var(--green)}
 .hero img{width:min(60vw,290px);height:auto;display:block;margin:0 auto;transform:translateX(4.5%)}
 .hero .mono{margin-top:34px;opacity:.85}
-.cta{display:inline-flex;align-items:center;gap:10px;margin-top:28px;padding:16px 26px;min-height:52px;border-radius:999px;background:var(--paper);color:var(--green);text-decoration:none;font:900 15px/1 Archivo,sans-serif;font-stretch:125%;letter-spacing:.02em;text-transform:uppercase;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.links{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:26px}
+.ig{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--paper);color:var(--paper)}
+.ig svg{width:22px;height:22px}
+.ig:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.cta{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;min-height:44px;border-radius:999px;background:var(--paper);color:var(--green);text-decoration:none;font:900 12px/1 Archivo,sans-serif;font-stretch:125%;letter-spacing:.02em;text-transform:uppercase;box-shadow:0 4px 0 rgba(0,0,0,.18)}
 .cta:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(0,0,0,.18)}
 .cta:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
 .checker{height:36px;background:repeating-conic-gradient(var(--green) 0 25%,var(--paper) 0 50%) 0 0/36px 36px}
@@ -50,7 +54,10 @@ footer a{display:inline-block;margin-top:14px;font:700 13px "Space Mono",monospa
 <section class="hero">
   <div>
     <img src="assets/lockup.png" width="659" height="669" alt="Mark Bangg logo: a claw grabbing a hoagie, with the words From PA to CA, est 2026">
-    <a class="cta" href="kitchen/">Cover Photo Kitchen <span aria-hidden="true">→</span></a>
+    <div class="links">
+      <a class="cta" href="kitchen/">Cover Photo Kitchen <span aria-hidden="true">→</span></a>
+      <a class="ig" href="https://instagram.com/markbangg" aria-label="Mark Bangg on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+    </div>
   </div>
 </section>
 <div class="checker" role="presentation"></div>
@@ -67,6 +74,7 @@ footer a{display:inline-block;margin-top:14px;font:700 13px "Space Mono",monospa
 <footer>
   <div class="mono">Mark Bangg · Est 2026</div>
   <a href="kitchen/">Make a cover →</a>
+  <a href="https://instagram.com/markbangg">@markbangg</a>
 </footer>
 </body>
 </html>
