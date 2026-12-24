@@ -32,9 +32,11 @@ a{color:inherit}
 .cta:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(0,0,0,.18)}
 .cta:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
 .checker{height:36px;background:repeating-conic-gradient(var(--green) 0 25%,var(--paper) 0 50%) 0 0/36px 36px}
-.bang{background:var(--green);overflow:hidden;height:clamp(250px,74vw,640px);display:flex;flex-direction:column;justify-content:center}
-.bang div{font:900 clamp(90px,27vw,260px)/.82 Archivo,sans-serif;font-stretch:125%;white-space:nowrap;letter-spacing:-.02em;margin-left:-.03em;
+.bang{background:var(--green);overflow:hidden;padding:6px 0}
+.bang div{font:900 clamp(64px,22vw,180px)/.86 Archivo,sans-serif;font-stretch:125%;white-space:nowrap;letter-spacing:-.01em;width:max-content;
   color:#A9BCA5;background:#A9BCA5 url(assets/paper-sage.jpg) 0 0/400px 180px;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.bang div:nth-child(2){transform:translateX(-18vw)}
+.bang div:nth-child(3){transform:translateX(-36vw)}
 .bangers{background:var(--paper);color:var(--green);padding:44px 16px 8px;text-align:center}
 .bangers h2{font:900 clamp(26px,8vw,44px)/1 Archivo,sans-serif;font-stretch:125%;margin:0 0 6px}
 .bangers p{margin:0 0 22px}
@@ -64,7 +66,7 @@ footer a:not(.cta){display:inline-block;margin-top:14px;font:700 13px "Space Mon
   </div>
 </section>
 <div class="checker" role="presentation"></div>
-<section class="bang" aria-hidden="true"><div>BANG</div><div>BANG</div><div>BANG</div><div>BANG</div><div>BANG</div></section>
+<section class="bang" aria-hidden="true"><div>BANG BANG BANG</div><div>BANG BANG BANG</div><div>BANG BANG BANG</div></section>
 <section class="bangers">
   <h2>LATEST BANGERS</h2>
   <p class="mono">Watch on Instagram</p>
