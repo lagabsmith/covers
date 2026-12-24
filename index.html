@@ -32,11 +32,12 @@ a{color:inherit}
 .cta:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(0,0,0,.18)}
 .cta:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
 .checker{height:36px;background:repeating-conic-gradient(var(--green) 0 25%,var(--paper) 0 50%) 0 0/36px 36px}
-.bang{background:var(--green);overflow:hidden;padding:6px 0}
-.bang div{font:900 clamp(64px,22vw,180px)/.86 Archivo,sans-serif;font-stretch:125%;white-space:nowrap;letter-spacing:-.01em;width:max-content;
-  color:#A9BCA5;background:#A9BCA5 url(assets/paper-sage.jpg) 0 0/400px 180px;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.bang div:nth-child(2){transform:translateX(-18vw)}
-.bang div:nth-child(3){transform:translateX(-36vw)}
+.bang{background:var(--green);overflow:hidden;padding:clamp(10px,1.6vw,18px) 0}
+.bang div{display:flex;width:max-content;animation:tick 40s linear infinite}
+.bang span{font:900 clamp(44px,10vw,92px)/.9 Archivo,sans-serif;font-stretch:125%;white-space:nowrap;letter-spacing:-.01em;padding-right:.35em;
+  color:#8FA68C;background:#8FA68C url(assets/paper-sage-deep.jpg) 0 0/400px 180px;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+@keyframes tick{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.bang div{animation:none}}
 .sheet{background:var(--paper);padding:clamp(40px,6vw,88px) clamp(0px,3vw,40px) 0}
 .sheet a{display:block;max-width:1240px;margin:0 auto}
 .sheet img{width:100%;height:auto;display:block;box-shadow:0 10px 30px rgba(31,86,28,.18)}
@@ -71,7 +72,7 @@ footer a:not(.cta){display:inline-block;margin-top:14px;font:700 13px "Space Mon
   </div>
 </section>
 <div class="checker" role="presentation"></div>
-<section class="bang" aria-hidden="true"><div>BANG BANG BANG</div><div>BANG BANG BANG</div><div>BANG BANG BANG</div></section>
+<section class="bang" aria-hidden="true"><div><span>BANG BANG BANG BANG</span><span>BANG BANG BANG BANG</span></div></section>
 <section class="sheet" aria-label="Mark Bangg brand sheet">
   <a href="assets/brand-sheet.jpg"><img src="assets/brand-sheet.jpg" width="1920" height="1080" loading="lazy" alt="Mark Bangg brand sheet: hero logo, wordmarks, type system, badges, colors and IG avatar"></a>
   <p class="mono">Tap to zoom</p>
