@@ -150,7 +150,7 @@ function scoreLine(e){
  var c=e.competitions[0],cs=c.competitors;
  var a=cs.filter(function(x){return x.homeAway==="away"})[0]||cs[0];
  var h=cs.filter(function(x){return x.homeAway==="home"})[0]||cs[1];
- function sc(x){return x.score?x.score.displayValue:""}
+ function sc(x){return x.score?(x.score.displayValue||x.score):""}
  return a.team.abbreviation+" "+sc(a)+" @ "+h.team.abbreviation+" "+sc(h);
 }
 function matchup(e){
@@ -175,9 +175,11 @@ function card(t,last,next,live){
 }
 function load(){
  Promise.all(TEAMS.map(function(t){
-  return fetch("https://site.api.espn.com/apis/site/v2/sports/"+t.path+"/teams/"+t.id+"/schedule")
-   .then(function(r){return r.json()})
-   .then(function(d){
+  return Promise.all([
+   fetch("https://site.api.espn.com/apis/site/v2/sports/"+t.path+"/teams/"+t.id+"/schedule").then(function(r){return r.json()}),
+   fetch("https://site.api.espn.com/apis/site/v2/sports/"+t.path+"/scoreboard").then(function(r){return r.json()}).catch(function(){return{events:[]}})
+  ]).then(function(res){
+    var d=res[0],sb=res[1];
     var ev=(d.events||[]).slice().sort(function(a,b){return new Date(a.date)-new Date(b.date)});
     var live=null,last=null,next=null;
     ev.forEach(function(e){
@@ -185,6 +187,10 @@ function load(){
      if(st==="in")live=e;
      else if(st==="post")last=e;
      else if(st==="pre"&&!next)next=e;
+    });
+    (sb.events||[]).forEach(function(e){
+     var cs=e.competitions[0].competitors;
+     if(cs.some(function(x){return x.team.abbreviation==="PHI"})&&e.competitions[0].status.type.state==="in")live=e;
     });
     return card(t,last,next,live);
    })
