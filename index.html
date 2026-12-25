@@ -169,7 +169,7 @@ function card(t,last,next,live){
   h+='<div class="row"><div class="label">Last result</div><div class="line">Offseason</div><div class="detail">No games yet this season</div></div>';
  }
  if(next){
-  h+='<div class="row"><div class="label">Next game</div><div class="line">'+esc(matchup(next))+'</div><div class="detail">'+esc(fmtDate(new Date(next.date)))+'</div></div>';
+  h+='<div class="row"><div class="label">Next game</div><div class="line wrap">'+esc(matchup(next))+'</div><div class="detail">'+esc(fmtDate(new Date(next.date)))+'</div></div>';
  }
  return h+"</article>";
 }
