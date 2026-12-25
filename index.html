@@ -14,6 +14,7 @@
 <meta property="og:image" content="https://markbangg.com/assets/icon-512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,900&family=Space+Mono:wght@700&family=Yellowtail&display=swap" rel="stylesheet">
 <style>
 :root{--green:#1F561C;--sage:#779775;--mint:#CAD5C9;--paper:#EBEBEB;color-scheme:light}
@@ -34,6 +35,16 @@ a{color:inherit}
 .cta:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
 .checker{height:36px;background:repeating-conic-gradient(var(--green) 0 25%,var(--paper) 0 50%) 0 0/36px 36px}
 
+
+.markbangged{background:var(--paper);color:var(--green);padding:clamp(48px,7vw,84px) 16px clamp(24px,4vw,48px);text-align:center}
+.markbangged h2{font:900 clamp(26px,8vw,44px)/1 Archivo,sans-serif;font-stretch:125%;margin:0 0 12px}
+.markbangged .sub{margin:0 0 clamp(24px,4vw,40px)}
+#bangmap{height:min(70vh,560px);max-width:980px;margin:0 auto;border:3px solid var(--green);border-radius:16px;box-shadow:0 6px 0 rgba(31,86,28,.18);background:var(--mint);z-index:0}
+#bangmap .leaflet-tile{filter:sepia(.35) hue-rotate(55deg) saturate(.55) brightness(1.05)}
+.bangpin{background:var(--green);color:var(--paper);border:2px solid var(--paper);border-radius:50%;width:30px;height:30px;display:grid;place-items:center;font:900 11px Archivo,sans-serif;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.leaflet-popup-content{font:14px/1.4 Helvetica,Arial,sans-serif;color:var(--green);text-align:left}
+.leaflet-popup-content b{font:900 16px Archivo,sans-serif}
+.leaflet-popup-content a{color:var(--green);font-weight:700}
 .philly{background:var(--paper);color:var(--green);padding:clamp(48px,7vw,84px) 16px clamp(40px,6vw,72px);text-align:center}
 .philly h2{font:900 clamp(26px,8vw,44px)/1 Archivo,sans-serif;font-stretch:125%;margin:0 0 12px}
 .philly .sub{margin:0 0 clamp(24px,4vw,40px)}
@@ -108,6 +119,11 @@ footer a:not(.cta){display:inline-block;margin-top:14px;font:700 13px "Space Mon
   <span class="star">Hungry<br>Dogs</span>
   <span class="b soft">Hoagies &amp; Palm Trees</span>
 </section>
+<section class="markbangged" aria-label="Map of MarkBangg reviews">
+  <h2>MARKBANGGED</h2>
+  <p class="mono sub">Every spot reviewed &middot; Tap a pin</p>
+  <div id="bangmap"></div>
+</section>
 <section class="philly" aria-label="Philadelphia sports scores and schedules">
   <h2>PHILLY SCORES</h2>
   <p class="mono sub">Live scores &middot; Next up</p>
@@ -178,6 +194,20 @@ function load(){
 box.innerHTML=TEAMS.map(function(t){return card(t,null,null,null)}).join("");
 load();
 setInterval(load,60000);
+})();
+</script>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(function(){
+var SPOTS=[["Prince St. Pizza", "Costa Mesa, CA", "8.9/10", 33.6422, -117.918, "https://www.instagram.com/reel/DhUi3YRBdRx/"], ["Pizzeria Verde", "Warminster, PA", "9.4/10", 40.2077, -75.0995, "https://www.instagram.com/reel/DhOWMxnBouX/"], ["Backyard Cravings", "Philadelphia, PA", "9.9/10", 39.9222, -75.1714, "https://www.instagram.com/reel/DhIr25wu6eV/"], ["Old Original Nick's Roast Beef", "Philadelphia, PA", "9.7/10", 39.9245, -75.1794, "https://www.instagram.com/reel/DhBLraaOuWA/"], ["Angelo's Pizzeria", "Philadelphia, PA", "10/10", 39.9407, -75.1576, "https://www.instagram.com/reel/Dg8Cm60xbza/"], ["Golden Boy Pizza", "San Francisco, CA", "8.1/10", 37.7997, -122.4081, "https://www.instagram.com/reel/Dgqk5kXtDGr/"], ["Norcina", "San Francisco, CA", "9.1 / 8.4", 37.8001, -122.4397, "https://www.instagram.com/reel/DgkwZPkx5Ld/"], ["Baran's 2239", "Hermosa Beach, CA", "10 / 9.1", 33.8589, -118.3909, "https://www.instagram.com/reel/DgVjL4LuUz5/"], ["LaSorted's", "Los Angeles, CA", "9.3/10", 34.0665, -118.2358, "https://www.instagram.com/reel/DgJW0AKR7d2/"], ["Arsicault Bakery", "San Francisco, CA", "9.6/10", 37.7834, -122.4592, "https://www.instagram.com/reel/DgF4qdSzihD/"], ["Old Tony's", "Redondo Beach, CA", "9.7/10", 33.8393, -118.3917, "https://www.instagram.com/reel/DgD9VVPRdnA/"], ["Jaime Taqueria", "El Segundo, CA", "9.2/10", 33.9221, -118.4155, "https://www.instagram.com/reel/DgAryULNDyG/"], ["Pechanga Resort Casino", "Temecula, CA", "7.2/10", 33.455, -117.106, "https://www.instagram.com/reel/Df0rw8ZO_J3/"], ["Gymkhana at Aria", "Las Vegas, NV", "9.3/10", 36.1084, -115.1758, "https://www.instagram.com/reel/Dfxy8NTySvr/"], ["Siegel's Bagelmania", "Las Vegas, NV", "8.4/10", 36.0852, -115.1542, "https://www.instagram.com/reel/DfpjeQTBRTb/"], ["Leon's Bagels", "New York, NY", "8.9/10", 40.7277, -74.0005, "https://www.instagram.com/reel/DfU5ivFviOb/"], ["Sabrett", "New York, NY", "5.3/10", 40.758, -73.9855, "https://www.instagram.com/reel/DfNoRdmSSZM/"], ["Tompkins Square Bagels", "New York, NY", "9.9/10", 40.7282, -73.9822, "https://www.instagram.com/reel/DfKq6hjPltV/"], ["Joe's Pizza", "New York, NY", "6.9/10", 40.7548, -73.9869, "https://www.instagram.com/reel/DfGvCsuxn_A/"], ["Del Rossi's", "Philadelphia, PA", "10/10", 39.9615, -75.145, "https://www.instagram.com/reel/DfECLIaNIbq/"], ["The Iron Oven", "Southampton, PA", "10/10", 40.1686, -75.0337, "https://www.instagram.com/reel/De0LjyiNbFt/"]];
+var map=L.map("bangmap",{scrollWheelZoom:false}).setView([38.5,-98],4);
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:"&copy; OpenStreetMap contributors"}).addTo(map);
+SPOTS.forEach(function(s){
+ var icon=L.divIcon({className:"",html:'<div class="bangpin">'+s[2].split("/")[0].trim()+'</div>',iconSize:[30,30],iconAnchor:[15,15]});
+ L.marker([s[3],s[4]],{icon:icon}).addTo(map)
+  .bindPopup("<b>"+s[0]+"</b><br>"+s[1]+"<br>Score: "+s[2]+'<br><a href="'+s[5]+'" target="_blank" rel="noopener">Watch the Reel</a>');
+});
 })();
 </script>
 </body>
